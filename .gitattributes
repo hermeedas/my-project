@@ -1,0 +1,7 @@
+# Normalize line endings in the repository so Linux entrypoints stay executable.
+# Windows checkouts must not turn shell scripts into CRLF: `/bin/sh` reads
+# `set -eu\r` as an illegal option and the container crash-loops.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

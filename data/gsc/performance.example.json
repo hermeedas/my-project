@@ -1,0 +1,16 @@
+{
+  "loadedAt": "2026-01-01T00:00:00.000Z",
+  "_comment": "EXAMPLE ONLY — illustrative shape, not real KARIXO data. Replace with a real export named performance.json (git-ignored) or use Queries.csv / Pages.csv. The opportunity model reads impressions/clicks/ctr/position verbatim and never fabricates numbers.",
+  "queries": [
+    { "query": "لوله کش تهران", "clicks": 12, "impressions": 940, "ctr": 0.0128, "position": 14.2 },
+    { "query": "بهترین آرایشگر شیراز", "clicks": 3, "impressions": 610, "ctr": 0.0049, "position": 22.7 },
+    { "query": "تعمیر کولر گازی", "clicks": 40, "impressions": 5200, "ctr": 0.0077, "position": 9.1 },
+    { "query": "کاریکسو", "clicks": 210, "impressions": 2600, "ctr": 0.0808, "position": 1.4 },
+    { "query": "کاریکسو لوله کش", "clicks": 5, "impressions": 120, "ctr": 0.0417, "position": 3.2 },
+    { "query": "قیمت لوله کشی", "clicks": 1, "impressions": 300, "ctr": 0.0033, "position": 31.0 }
+  ],
+  "pages": [
+    { "page": "https://karixo.ir/", "clicks": 260, "impressions": 5400, "ctr": 0.0481, "position": 4.2 },
+    { "page": "https://karixo.ir/service/water-plumbing", "clicks": 18, "impressions": 1200, "ctr": 0.015, "position": 12.4 }
+  ]
+}

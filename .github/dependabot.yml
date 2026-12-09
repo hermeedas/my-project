@@ -1,0 +1,36 @@
+# Dependabot version updates.
+#
+# npm: keeps runtime + dev dependencies patched (security fixes flow through
+# the existing typecheck/lint/build/test CI gate before merge).
+# github-actions: keeps the pinned actions in .github/workflows/ current.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 5
+    groups:
+      patch-and-minor:
+        update-types:
+          - patch
+          - minor
+    # Security-relevant packages are never auto-bumped past a major without
+    # review — but patch/minor inside a major are grouped and safe to merge.
+    labels:
+      - dependencies
+      - security
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+      - security

@@ -1,0 +1,4844 @@
+{
+  "caveat": "Static discovery only; raw SQL candidates need source inspection, and category/identity hints are heuristics, not authorization proofs.",
+  "counts": {
+    "typescriptFiles": 898,
+    "drizzleAll": {
+      "from": 62,
+      "innerJoin": 13,
+      "leftJoin": 23,
+      "rightJoin": 0,
+      "fullJoin": 0,
+      "insert": 40,
+      "update": 26,
+      "delete": 44
+    },
+    "drizzleProduct": {
+      "from": 46,
+      "innerJoin": 9,
+      "leftJoin": 23,
+      "rightJoin": 0,
+      "fullJoin": 0,
+      "insert": 3,
+      "update": 17,
+      "delete": 0
+    },
+    "rawSqlCandidates": 132
+  },
+  "drizzle": [
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/files.ts",
+      "line": 99,
+      "operation": "innerJoin",
+      "category": "application-service-review",
+      "function": "authorizeStoredFile",
+      "referencedColumns": [
+        "deletedAt",
+        "id",
+        "isActive",
+        "role",
+        "suspendedAt"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/page-guard.ts",
+      "line": 43,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "hasPendingPasswordChange",
+      "referencedColumns": [
+        "id",
+        "mustChangePassword"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/page-guard.ts",
+      "line": 152,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "requireServerPagePermission",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/session-manager.ts",
+      "line": 158,
+      "operation": "innerJoin",
+      "category": "application-service-review",
+      "function": "validateSessionAccount",
+      "referencedColumns": [
+        "acceptedTerms",
+        "avatarUrl",
+        "createdAt",
+        "deletedAt",
+        "email",
+        "emailVerifiedAt",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastLoginAt",
+        "lastName",
+        "mustChangePassword",
+        "phone",
+        "phoneVerifiedAt",
+        "role",
+        "suspendedAt",
+        "termsAcceptedAt",
+        "termsVersion",
+        "updatedAt",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/slice.ts",
+      "line": 169,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "getSpecialistProfileForUser",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/slice.ts",
+      "line": 237,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "fetchRequestDetail",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/slice.ts",
+      "line": 285,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "fetchRequestDetail",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/slice.ts",
+      "line": 654,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "fetchOffersForCaller",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/_lib/specialist.ts",
+      "line": 601,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "fetchEarningsSummary",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/analytics/route.ts",
+      "line": 58,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/catalog/unmapped/route.ts",
+      "line": 23,
+      "operation": "innerJoin",
+      "category": "staff-or-administration",
+      "function": "GET",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/dashboard/route.ts",
+      "line": 43,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/dashboard/route.ts",
+      "line": 132,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "createdAt"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/disputes/[id]/route.ts",
+      "line": 30,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/disputes/[id]/route.ts",
+      "line": 81,
+      "operation": "innerJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/disputes/[id]/route.ts",
+      "line": 90,
+      "operation": "innerJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/disputes/route.ts",
+      "line": 14,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/finance/route.ts",
+      "line": 73,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/finance/route.ts",
+      "line": 106,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/qualifications/[id]/review/route.ts",
+      "line": 219,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/reports/[id]/route.ts",
+      "line": 28,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/reports/[id]/route.ts",
+      "line": 62,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/reports/[id]/route.ts",
+      "line": 76,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/reports/route.ts",
+      "line": 28,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/reports/route.ts",
+      "line": 52,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/specialists/[id]/documents/[docId]/review/route.ts",
+      "line": 115,
+      "operation": "innerJoin",
+      "category": "staff-or-administration",
+      "function": "POST",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/specialists/route.ts",
+      "line": 29,
+      "operation": "innerJoin",
+      "category": "staff-or-administration",
+      "function": "GET",
+      "referencedColumns": [
+        "avatarUrl",
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/system-users/[id]/activity/route.ts",
+      "line": 19,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/system-users/[id]/route.ts",
+      "line": 46,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "mustChangePassword",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/system-users/[id]/route.ts",
+      "line": 217,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "username",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/system-users/route.ts",
+      "line": 89,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "mustChangePassword",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/users/[id]/route.ts",
+      "line": 33,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "loadUser",
+      "referencedColumns": [
+        "acceptedTerms",
+        "avatarUrl",
+        "createdAt",
+        "email",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastLoginAt",
+        "lastName",
+        "phone",
+        "phoneVerifiedAt",
+        "role",
+        "termsVersion"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/users/[id]/route.ts",
+      "line": 138,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "isActive",
+        "isVerified",
+        "role",
+        "suspendedAt"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/users/[id]/route.ts",
+      "line": 227,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [],
+          "wildcard": false,
+          "reference": "patch",
+          "assignedProperties": [
+            "isActive",
+            "isVerified",
+            "role",
+            "suspendedAt",
+            "updatedAt"
+          ]
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/admin/users/route.ts",
+      "line": 29,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "avatarUrl",
+        "createdAt",
+        "email",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastLoginAt",
+        "lastName",
+        "phone",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/agent/logs/route.ts",
+      "line": 25,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "GET",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 234,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "phoneVerifiedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 308,
+      "operation": "insert",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified",
+            "acceptedTerms",
+            "termsVersion",
+            "termsAcceptedAt",
+            "phoneVerifiedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 325,
+      "operation": "from",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "acceptedTerms",
+        "deletedAt",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastName",
+        "phone",
+        "role",
+        "suspendedAt",
+        "termsVersion"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 333,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "firstName",
+            "lastName",
+            "role",
+            "isVerified",
+            "acceptedTerms",
+            "termsVersion",
+            "termsAcceptedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 346,
+      "operation": "from",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "acceptedTerms",
+        "deletedAt",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastName",
+        "phone",
+        "role",
+        "suspendedAt",
+        "termsVersion"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 349,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "acceptedTerms",
+            "termsVersion",
+            "termsAcceptedAt",
+            "updatedAt",
+            "<computed-or-spread>",
+            "<computed-or-spread>"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 360,
+      "operation": "from",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "acceptedTerms",
+        "deletedAt",
+        "firstName",
+        "id",
+        "isActive",
+        "isVerified",
+        "lastName",
+        "phone",
+        "role",
+        "suspendedAt",
+        "termsVersion"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/otp/verify/route.ts",
+      "line": 431,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "lastLoginAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/recovery/verify/route.ts",
+      "line": 171,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "lastLoginAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/staff/password/route.ts",
+      "line": 130,
+      "operation": "update",
+      "category": "application-service-review",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "mustChangePassword",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/auth/webauthn/login/verify/route.ts",
+      "line": 210,
+      "operation": "update",
+      "category": "pre-authentication",
+      "function": "POST",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "lastLoginAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/chat/conversations/route.ts",
+      "line": 113,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "getConversationsForCaller",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/chat/conversations/route.ts",
+      "line": 125,
+      "operation": "innerJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "getConversationsForCaller",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/explore/specialists/[id]/route.ts",
+      "line": 64,
+      "operation": "leftJoin",
+      "category": "public-discovery",
+      "function": "GET",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/finance/escrows/[id]/process/route.ts",
+      "line": 195,
+      "operation": "from",
+      "category": "finance-workflow",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "withRlsUserTransaction"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/finance/export/route.ts",
+      "line": 26,
+      "operation": "leftJoin",
+      "category": "finance-workflow",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/finance/withdrawals/[id]/process/route.ts",
+      "line": 188,
+      "operation": "from",
+      "category": "finance-workflow",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "withRlsUserTransaction"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/finance/withdrawals/route.ts",
+      "line": 23,
+      "operation": "innerJoin",
+      "category": "finance-workflow",
+      "function": "GET",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/reviews/route.ts",
+      "line": 66,
+      "operation": "leftJoin",
+      "category": "application-service-review",
+      "function": "GET",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/specialists/me/route.ts",
+      "line": 255,
+      "operation": "update",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "avatarUrl",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/staff/dashboard/route.ts",
+      "line": 135,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "kpisForRole",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/staff/dashboard/route.ts",
+      "line": 136,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "kpisForRole",
+      "referencedColumns": [
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/staff/dashboard/route.ts",
+      "line": 166,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "kpisForRole",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/delete/route.ts",
+      "line": 31,
+      "operation": "from",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "deletedAt",
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/delete/route.ts",
+      "line": 140,
+      "operation": "update",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "firstName",
+            "lastName",
+            "email",
+            "avatarUrl",
+            "phone",
+            "isActive",
+            "deletedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/route.ts",
+      "line": 42,
+      "operation": "from",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "avatarUrl",
+        "email",
+        "firstName",
+        "id",
+        "lastName",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/route.ts",
+      "line": 121,
+      "operation": "from",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/route.ts",
+      "line": 124,
+      "operation": "update",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "<computed-or-spread>",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/app/api/users/profile/route.ts",
+      "line": 141,
+      "operation": "from",
+      "category": "authenticated-owner",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "avatarUrl",
+        "email",
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/core/agent/realAiAgent.ts",
+      "line": 192,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "executeAgentTool",
+      "referencedColumns": [
+        "deletedAt",
+        "id",
+        "isActive",
+        "role",
+        "suspendedAt"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/core/specialist/capabilities/context.ts",
+      "line": 96,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "buildCapabilityContext",
+      "referencedColumns": [
+        "deletedAt",
+        "id",
+        "suspendedAt"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/core/specialist/profileCompletion-db.ts",
+      "line": 61,
+      "operation": "from",
+      "category": "application-service-review",
+      "function": "resolveProfileCompletion",
+      "referencedColumns": [
+        "avatarUrl",
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-auth-service.ts",
+      "line": 241,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "isUsernameTaken",
+      "referencedColumns": [
+        "id",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 153,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "email",
+        "id",
+        "phone",
+        "role",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 181,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "username",
+            "role",
+            "firstName",
+            "lastName",
+            "email",
+            "isActive",
+            "isVerified",
+            "mustChangePassword",
+            "deletedAt",
+            "suspendedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 198,
+      "operation": "insert",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "username",
+            "firstName",
+            "lastName",
+            "email",
+            "role",
+            "isActive",
+            "isVerified",
+            "mustChangePassword",
+            "acceptedTerms",
+            "createdAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 334,
+      "operation": "leftJoin",
+      "category": "staff-or-administration",
+      "function": "loadManageableStaff",
+      "referencedColumns": [
+        "id",
+        "role",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 431,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "setStaffPassword",
+      "referencedColumns": [
+        "id",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 456,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "mustChangePassword",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 515,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "syncStaffIdentity",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": "patch",
+          "assignedProperties": [
+            "email",
+            "firstName",
+            "isActive",
+            "lastName",
+            "role",
+            "suspendedAt"
+          ]
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/staff-provisioning.ts",
+      "line": 525,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "username",
+            "isActive",
+            "deletedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/super-admin-bootstrap.ts",
+      "line": 107,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "username"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/super-admin-bootstrap.ts",
+      "line": 118,
+      "operation": "from",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "createdAt",
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/super-admin-bootstrap.ts",
+      "line": 132,
+      "operation": "insert",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "username",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified",
+            "mustChangePassword",
+            "acceptedTerms",
+            "phoneVerifiedAt",
+            "createdAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/auth/super-admin-bootstrap.ts",
+      "line": 162,
+      "operation": "update",
+      "category": "staff-or-administration",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "username",
+            "role",
+            "isActive",
+            "isVerified",
+            "suspendedAt",
+            "deletedAt",
+            "updatedAt",
+            "firstName",
+            "lastName"
+          ],
+          "wildcard": false,
+          "reference": "patch",
+          "assignedProperties": []
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/notification/notification-channels.ts",
+      "line": 71,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "deliver",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/notification/notification-channels.ts",
+      "line": 103,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "deliver",
+      "referencedColumns": [
+        "email",
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-events.ts",
+      "line": 194,
+      "operation": "leftJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "loadTicketEvents",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-events.ts",
+      "line": 282,
+      "operation": "leftJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "loadTicketActivityOverview",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-oversight.ts",
+      "line": 246,
+      "operation": "leftJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "loadTicketOversight",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-oversight.ts",
+      "line": 345,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "loadTicketOversight",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-routing.ts",
+      "line": 175,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "assignTicket",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-routing.ts",
+      "line": 230,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-routing.ts",
+      "line": 267,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "assignTicket",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 199,
+      "operation": "leftJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "listTickets",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 226,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "listTickets",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 401,
+      "operation": "leftJoin",
+      "category": "relationship-or-service-workflow",
+      "function": "getTicketDetail",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 414,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "getTicketDetail",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "phone",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 428,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "getTicketDetail",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 675,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "loadAssignableAgent",
+      "referencedColumns": [
+        "deletedAt",
+        "firstName",
+        "id",
+        "isActive",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 897,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "updateTicket",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/services/tickets/ticket-service.ts",
+      "line": 905,
+      "operation": "from",
+      "category": "relationship-or-service-workflow",
+      "function": "updateTicket",
+      "referencedColumns": [
+        "firstName",
+        "id",
+        "lastName"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/api-robustness.test.ts",
+      "line": 117,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "requireCallerUser",
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/api-robustness.test.ts",
+      "line": 142,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "requireCallerUser",
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/api-robustness.test.ts",
+      "line": 154,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "requireCallerUser",
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/api-robustness.test.ts",
+      "line": 155,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "requireCallerUser",
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 151,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 210,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 257,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id",
+        "phone",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 293,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 359,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 395,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 448,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 460,
+      "operation": "from",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 512,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/auth-redirect.test.ts",
+      "line": 518,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/capability-engine.test.ts",
+      "line": 1126,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "dbChecks",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/capability-engine.test.ts",
+      "line": 1149,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "dbChecks",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/deseed-runtime.test.ts",
+      "line": 276,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "dbChecks",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/deseed-runtime.test.ts",
+      "line": 312,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "dbChecks",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/dev-mode-security.test.ts",
+      "line": 154,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/dispute-workflow.test.ts",
+      "line": 170,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/dispute-workflow.test.ts",
+      "line": 363,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/dispute-workflow.test.ts",
+      "line": 364,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/dispute-workflow.test.ts",
+      "line": 365,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "callerUser"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/identity-vocabulary.test.ts",
+      "line": 712,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "cleanup",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/identity-vocabulary.test.ts",
+      "line": 716,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "cleanup",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/identity-vocabulary.test.ts",
+      "line": 722,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "insertPair",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/identity-vocabulary.test.ts",
+      "line": 736,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "insertPair",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 154,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "phone"
+      ],
+      "wildcardProjection": true,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 162,
+      "operation": "update",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "isActive",
+            "deletedAt",
+            "updatedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 179,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified",
+            "suspendedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 210,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 252,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 465,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 467,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 471,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 472,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 480,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 481,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 482,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 41,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "createUser",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 64,
+      "operation": "from",
+      "category": "test-only",
+      "function": "roleOf",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 69,
+      "operation": "from",
+      "category": "test-only",
+      "function": "isActiveOf",
+      "referencedColumns": [
+        "id",
+        "isActive"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 144,
+      "operation": "update",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 196,
+      "operation": "update",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 208,
+      "operation": "update",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/rbac-tamper.test.ts",
+      "line": 220,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/recovery-codes.test.ts",
+      "line": 79,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified",
+            "firstName",
+            "lastName"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/recovery-codes.test.ts",
+      "line": 176,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/registration-flow.test.ts",
+      "line": 41,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/registration-flow.test.ts",
+      "line": 51,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "phone"
+      ],
+      "wildcardProjection": true,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/registration-flow.test.ts",
+      "line": 79,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "phone"
+      ],
+      "wildcardProjection": true,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/registration-flow.test.ts",
+      "line": 110,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/registration-flow.test.ts",
+      "line": 114,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/scheduled-jobs.test.ts",
+      "line": 86,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "seedBooking",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/scheduled-jobs.test.ts",
+      "line": 246,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/scheduled-jobs.test.ts",
+      "line": 280,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/search-consistency.test.ts",
+      "line": 74,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "insertSpecialist",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/search-consistency.test.ts",
+      "line": 99,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "deleteSpecialist",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/search-consistency.test.ts",
+      "line": 208,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/search-consistency.test.ts",
+      "line": 396,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 49,
+      "operation": "from",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": true,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 59,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 89,
+      "operation": "update",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "isActive",
+            "suspendedAt"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 102,
+      "operation": "update",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 112,
+      "operation": "update",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 120,
+      "operation": "update",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 147,
+      "operation": "update",
+      "category": "test-only",
+      "function": "<anonymous>",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "set",
+          "fields": [
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/security-role-boundaries.test.ts",
+      "line": 233,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/seo-indexability.test.ts",
+      "line": 214,
+      "operation": "innerJoin",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/seo-indexability.test.ts",
+      "line": 287,
+      "operation": "innerJoin",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/seo-local-and-opportunity.test.ts",
+      "line": 138,
+      "operation": "innerJoin",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/seo-local-and-opportunity.test.ts",
+      "line": 194,
+      "operation": "innerJoin",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/session-management.test.ts",
+      "line": 65,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/session-management.test.ts",
+      "line": 137,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/session-management.test.ts",
+      "line": 138,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/slot-reservation.test.ts",
+      "line": 83,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": [
+        "runWithRlsUserIdentity"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/slot-reservation.test.ts",
+      "line": 249,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": [
+        "runWithRlsUserIdentity"
+      ]
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/step-up.test.ts",
+      "line": 74,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/step-up.test.ts",
+      "line": 88,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/step-up.test.ts",
+      "line": 110,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/step-up.test.ts",
+      "line": 177,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/step-up.test.ts",
+      "line": 178,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/super-admin-bootstrap.test.ts",
+      "line": 59,
+      "operation": "from",
+      "category": "test-only",
+      "function": "listSuperAdminIds",
+      "referencedColumns": [
+        "id",
+        "role"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/super-admin-bootstrap.test.ts",
+      "line": 126,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "username",
+            "role",
+            "isActive",
+            "isVerified",
+            "acceptedTerms",
+            "termsVersion"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/super-admin-bootstrap.test.ts",
+      "line": 140,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "username"
+      ],
+      "wildcardProjection": true,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/super-admin-bootstrap.test.ts",
+      "line": 219,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/taxonomy-integrity.test.ts",
+      "line": 312,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/taxonomy-integrity.test.ts",
+      "line": 389,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/taxonomy-integrity.test.ts",
+      "line": 395,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/ticket-system.test.ts",
+      "line": 394,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/ticket-system.test.ts",
+      "line": 621,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "firstName",
+            "lastName",
+            "role"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/ticket-system.test.ts",
+      "line": 658,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/ticket-system.test.ts",
+      "line": 676,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 88,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 135,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 142,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 168,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 169,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 170,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/totp.test.ts",
+      "line": 171,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/verification-qualification.test.ts",
+      "line": 591,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "testMigrationAndDb",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "firstName",
+            "lastName"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/verification-qualification.test.ts",
+      "line": 660,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "testMigrationAndDb",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/verification-qualification.test.ts",
+      "line": 674,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "testMigrationAndDb",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "firstName",
+            "lastName"
+          ],
+          "wildcard": false,
+          "reference": "tmpUser",
+          "assignedProperties": []
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/verification-qualification.test.ts",
+      "line": 756,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "testMigrationAndDb",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 68,
+      "operation": "from",
+      "category": "test-only",
+      "function": "userIdByPhone",
+      "referencedColumns": [
+        "id",
+        "phone"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 73,
+      "operation": "insert",
+      "category": "test-only",
+      "function": "createIsolatedUser",
+      "referencedColumns": [],
+      "wildcardProjection": false,
+      "writeProjections": [
+        {
+          "method": "values",
+          "fields": [
+            "id",
+            "phone",
+            "role",
+            "isActive",
+            "isVerified"
+          ],
+          "wildcard": false,
+          "reference": null
+        }
+      ],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 394,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 395,
+      "operation": "delete",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 409,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    },
+    {
+      "kind": "drizzle",
+      "file": "src/tests/webauthn.test.ts",
+      "line": 410,
+      "operation": "from",
+      "category": "test-only",
+      "function": "main",
+      "referencedColumns": [
+        "id"
+      ],
+      "wildcardProjection": false,
+      "writeProjections": [],
+      "identityHints": []
+    }
+  ],
+  "rawSql": [
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/startup-check.mjs",
+      "line": 294,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 114,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 123,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 237,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 241,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 244,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/adopt-runflare.integration.test.mjs",
+      "line": 273,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/audit-append-only-disposable.test.ts",
+      "line": 60,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/booking-payment-preview-disposable.test.ts",
+      "line": 32,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/capture-journal-disposable.test.ts",
+      "line": 32,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/dispute-finance-disposable.test.ts",
+      "line": 32,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 27,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 107,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 134,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 136,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 202,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 204,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 281,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 283,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-assurance-pg.ts",
+      "line": 322,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 24,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 27,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 106,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 251,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 252,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-billing-pg.ts",
+      "line": 311,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 44,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 47,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 51,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 162,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 168,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 169,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 209,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 215,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 245,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 248,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 265,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 274,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 279,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/identity-pg.ts",
+      "line": 283,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/maintenance-disposable.test.ts",
+      "line": 29,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/maintenance-disposable.test.ts",
+      "line": 96,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/payable-baseline-disposable.test.ts",
+      "line": 25,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/payable-baseline-disposable.test.ts",
+      "line": 30,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/payout-journal-disposable.test.ts",
+      "line": 46,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/prepare-local-browser-fixtures.ts",
+      "line": 46,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/prepare-local-browser-fixtures.ts",
+      "line": 55,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/prepare-local-browser-fixtures.ts",
+      "line": 87,
+      "sqlVerb": "JOIN",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/private-chat-payment-disposable.test.ts",
+      "line": 48,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/private-chat-payment-disposable.test.ts",
+      "line": 483,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/private-chat-payment-disposable.test.ts",
+      "line": 488,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/private-chat-payment-disposable.test.ts",
+      "line": 489,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/realtime-rbac.integration.test.mjs",
+      "line": 76,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/realtime-rbac.integration.test.mjs",
+      "line": 156,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/realtime-rbac.integration.test.mjs",
+      "line": 158,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/realtime-rbac.integration.test.mjs",
+      "line": 160,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/realtime-rbac.integration.test.mjs",
+      "line": 191,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/reports-access-disposable.test.ts",
+      "line": 42,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 148,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 213,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 221,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 222,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 224,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 226,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 231,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 318,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 327,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 348,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 669,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 937,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1049,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1465,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1620,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1629,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1644,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1654,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 1656,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2184,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2334,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2362,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2392,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2494,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2497,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2525,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2527,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2535,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2554,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2556,
+      "sqlVerb": "UPDATE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2564,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2787,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2798,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2799,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2805,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/rls-identity-disposable.test.mjs",
+      "line": 2809,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/service-booking-http-disposable.mjs",
+      "line": 35,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/service-booking-http-disposable.mjs",
+      "line": 196,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "scripts/tests/terminal-journal-disposable.test.ts",
+      "line": 41,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/chat/conversations/route.ts",
+      "line": 86,
+      "sqlVerb": "FROM",
+      "category": "relationship-or-service-workflow"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/health/route.ts",
+      "line": 18,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/identity/admin/document/[caseId]/route.ts",
+      "line": 25,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/identity/admin/route.ts",
+      "line": 42,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/identity/admin/route.ts",
+      "line": 51,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/identity/admin/route.ts",
+      "line": 56,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/app/api/identity/admin/route.ts",
+      "line": 61,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/auth/step-up-service.ts",
+      "line": 49,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/auth/step-up-service.ts",
+      "line": 58,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/auth/step-up-service.ts",
+      "line": 68,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/assurance.ts",
+      "line": 47,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/assurance.ts",
+      "line": 74,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/assurance.ts",
+      "line": 124,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 36,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 86,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 87,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 161,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 194,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 272,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 274,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 304,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/billing.ts",
+      "line": 354,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/changes.ts",
+      "line": 37,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/changes.ts",
+      "line": 72,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/changes.ts",
+      "line": 107,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/changes.ts",
+      "line": 154,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/changes.ts",
+      "line": 157,
+      "sqlVerb": "UPDATE",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/payout-gate.ts",
+      "line": 42,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/pilot.ts",
+      "line": 53,
+      "sqlVerb": "FROM",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/identity/review.ts",
+      "line": 20,
+      "sqlVerb": "JOIN",
+      "category": "application-service-review"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/services/tickets/ticket-routing.ts",
+      "line": 114,
+      "sqlVerb": "FROM",
+      "category": "relationship-or-service-workflow"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/tests/pool-resilience.test.ts",
+      "line": 144,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/tests/production-hardening.test.ts",
+      "line": 157,
+      "sqlVerb": "FROM",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/tests/realtime.test.ts",
+      "line": 168,
+      "sqlVerb": "INSERT",
+      "category": "test-only"
+    },
+    {
+      "kind": "raw-sql-candidate",
+      "file": "src/tests/realtime.test.ts",
+      "line": 243,
+      "sqlVerb": "DELETE",
+      "category": "test-only"
+    }
+  ]
+}

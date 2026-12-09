@@ -1,0 +1,220 @@
+name: Release candidate
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'arena/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-candidate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Contracts and offline hosted build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && git diff --check
+      - name: Focused contracts
+        shell: bash
+        run: |
+          mapfile -t tests < <(find scripts/tests -maxdepth 1 -name '*.test.*' ! -name '*-disposable.test.*' | sort)
+          node --import tsx --test "${tests[@]}"
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Offline hosted build without test auth
+        run: |
+          npm run build:hosted
+          test -f .next/BUILD_ID
+        env:
+          CONTEXT: deploy-preview
+          NEXT_PUBLIC_SITE_URL: https://fixture.invalid
+      - name: Rendered SEO and GEO contracts (isolated PostgreSQL)
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-seo.sh "$B/bin"
+      - name: Reject a Node VM polyfill in browser chunks
+        shell: bash
+        run: |
+          test -d .next/static/chunks
+          if grep -lr --include='*.js' -E 'Script\.prototype\.runIn(This|New)Context' .next/static/chunks; then
+            echo 'Node VM polyfill leaked into a browser chunk (breaks strict CSP).' >&2
+            exit 1
+          fi
+
+  database:
+    name: Isolated database and recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Managed release and backup refusal checks
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-hosted-check.sh "$B/bin"
+      - name: Disposable finance, chat and queue integration
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          set -o pipefail
+          if ! LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-acceptance.sh "$B/bin" disposable | tee "$RUNNER_TEMP/disposable.tap"; then
+            # Report names, not data, to retain evidence even when job logs aren't accessible.
+            sed -n 's/^[[:space:]]*not ok /::error title=Disposable test failed::/p' "$RUNNER_TEMP/disposable.tap"
+            exit 1
+          fi
+      - name: Identity pilot migration, access and contract tests
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-identity.sh "$B/bin"
+      - name: Candidate schema, access and regression suite
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-acceptance.sh "$B/bin" candidate
+      - name: Synthetic PostgreSQL WAL and file recovery
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-synthetic-recovery.sh "$B/bin"
+      - name: Independent encrypted publication fixture (local remote only)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends age rclone
+          bash scripts/tests/run-backup-publish-fixture.sh
+
+  browser:
+    name: Browser (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps "$PLAYWRIGHT_PROJECT"
+        env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.browser }}
+      - shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          export LD_LIBRARY_PATH="$B/lib"
+          bash scripts/tests/run-local-acceptance.sh "$B/bin" browser "$PLAYWRIGHT_PROJECT"
+        env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.browser }}
+          PLAYWRIGHT_NO_VIDEO: '1'
+      - name: Isolated HTTPS performance probes
+        if: matrix.browser == 'chromium'
+        shell: bash
+        run: |
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" KARIXO_E2E_TLS_PROBE=1 KARIXO_CHAT_LOAD_PROBE=1 \
+            bash scripts/tests/run-local-acceptance.sh "$B/bin" browser chromium
+        env:
+          PLAYWRIGHT_NO_VIDEO: '1'
+
+      - name: Isolated browser reviewer MFA and evidence
+        shell: bash
+        run: |
+          npm run build:hosted
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-local-identity.sh "$B/bin" --browser
+        env:
+          CONTEXT: deploy-preview
+          IDENTITY_TEST_BROWSER: ${{ matrix.browser }}
+          NEXT_PUBLIC_SITE_URL: https://fixture.invalid
+
+  image:
+    name: Runflare image build and boot guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build web, worker, release and backup (no publish)
+        run: |
+          for target in web worker release backup; do
+            docker build --target "$target" --build-arg RELEASE_SHA="$GITHUB_SHA" \
+              --build-arg NEXT_PUBLIC_SITE_URL=https://fixture.invalid -t "karixo-$target:ci" .
+          done
+      - name: Default Docker build selects Web without RELEASE_SHA
+        run: |
+          docker build -t karixo-default:ci .
+          release_sha="$(docker run --rm --entrypoint cat karixo-default:ci /app/image-release-sha)"
+          printf '%s\n' "$release_sha" | grep -Eq '^[a-f0-9]{40}$'
+          docker image inspect karixo-default:ci --format '{{json .Config.ExposedPorts}}' | grep -F '"8080/tcp"'
+          docker image inspect karixo-default:ci --format '{{json .Config.Cmd}}' | grep -F 'web-start.sh'
+          docker image inspect karixo-default:ci --format '{{json .Config.Env}}' | grep -F 'NEXT_PUBLIC_SITE_URL=https://karixo.ir'
+      - name: Validate image role and private startup refusal
+        run: |
+          test "$(docker run --rm --entrypoint id karixo-web:ci -u)" = '1000'
+          test "$(docker run --rm --entrypoint id karixo-worker:ci -u)" = '1000'
+          set +e
+          docker run --rm karixo-worker:ci > "$RUNNER_TEMP/worker-guard.log" 2>&1
+          status=$?
+          set -e
+          test "$status" = 1
+          grep -F 'startup_failed' "$RUNNER_TEMP/worker-guard.log"
+          test "$(docker run --rm --entrypoint id karixo-backup:ci -un)" = 'postgres'
+          if docker run --rm karixo-backup:ci > "$RUNNER_TEMP/backup-guard.log" 2>&1; then exit 1; fi
+          grep -F '"phase":"configuration"' "$RUNNER_TEMP/backup-guard.log"
+          if docker run --rm karixo-web:ci > "$RUNNER_TEMP/web-guard.log" 2>&1; then exit 1; fi
+          grep -F 'startup_blocked' "$RUNNER_TEMP/web-guard.log"
+          test "$(docker image inspect --format '{{len .Config.ExposedPorts}}' karixo-worker:ci)" = '0'
+
+      - name: Native encrypted capture and isolated logical restore
+        shell: bash
+        run: |
+          set -o pipefail
+          if docker run --rm --network none --mount "type=bind,source=$PWD/scripts/tests/run-native-backup-fixture.sh,target=/tmp/restore-fixture.sh,readonly" \
+               --entrypoint bash karixo-backup:ci /tmp/restore-fixture.sh 2>&1 | tee "$RUNNER_TEMP/native-fixture.log"; then
+            exit 0
+          fi
+          tail -n 8 "$RUNNER_TEMP/native-fixture.log" | tr -d '\r' | sed -e 's/%/%25/g' | while IFS= read -r line; do printf '::error title=Native fixture::%s\n' "$line"; done
+          exit 1
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Run Web and real Worker images on isolated verified-TLS PostgreSQL
+        shell: bash
+        run: |
+          set -o pipefail
+          B="$PWD/node_modules/@embedded-postgres/linux-x64/native"
+          if LD_LIBRARY_PATH="$B/lib" bash scripts/tests/run-container-fixture.sh "$B/bin" 2>&1 | tee "$RUNNER_TEMP/image-container.log"; then
+            exit 0
+          fi
+          tail -n 12 "$RUNNER_TEMP/image-container.log" | tr -d '\r' | sed -e 's/%/%25/g' | while IFS= read -r line; do printf '::error title=Image container fixture::%s\n' "$line"; done
+          exit 1

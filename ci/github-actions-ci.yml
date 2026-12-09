@@ -1,0 +1,91 @@
+name: CI
+
+# Reviewable template. Not active until a repository owner explicitly installs it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  quality:
+    name: Typecheck, lint, focused suites and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Focused checks (no DB)
+        shell: bash
+        run: node --import tsx --test scripts/tests/{auth-security-contract,capture-journal,local-load-smoke,managed-migration-state,managed-postgres,managed-target-auth,payment-preview,payout-evidence,private-storage-contract,refund-evidence,restore-artifacts,workflow-profile-source}.test.*
+      - name: Build with non-routable local fixture
+        run: npm run build
+        env:
+          DATABASE_URL: postgresql://ci@localhost/ci?host=/tmp/karixo-ci-unavailable
+          DATABASE_SSL: "false"
+
+  postgres:
+    name: PostgreSQL acceptance (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [active, candidate, disposable, recovery]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install PostgreSQL tools if absent
+        run: |
+          if ! command -v pg_config || ! test -x "$(pg_config --bindir)/postgres"; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+          fi
+      - name: Run independently isolated suite
+        env:
+          CHECK_MODE: ${{ matrix.mode }}
+        run: |
+          case "$CHECK_MODE" in
+            recovery) bash scripts/tests/run-synthetic-recovery.sh "$(pg_config --bindir)" ;;
+            *) bash scripts/tests/run-local-acceptance.sh "$(pg_config --bindir)" "$CHECK_MODE" ;;
+          esac
+
+  browser:
+    name: Built application (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install PostgreSQL tools if absent
+        run: |
+          if ! command -v pg_config || ! test -x "$(pg_config --bindir)/postgres"; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+          fi
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/tests/run-local-acceptance.sh "$(pg_config --bindir)" browser chromium

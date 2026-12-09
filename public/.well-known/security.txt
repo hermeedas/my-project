@@ -1,0 +1,4 @@
+Contact: mailto:support@karixo.ir
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: fa, en
+Canonical: https://karixo.ir/.well-known/security.txt

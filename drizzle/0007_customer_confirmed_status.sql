@@ -1,0 +1,1 @@
+ALTER TYPE "public"."request_status" ADD VALUE 'customer_confirmed' BEFORE 'waiting_settlement';

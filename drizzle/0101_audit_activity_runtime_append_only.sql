@@ -1,0 +1,12 @@
+-- 0101_audit_activity_runtime_append_only.sql
+-- The core audit trail and the activity logs are evidence, not application
+-- scratch space. The web runtime role (karixo_runtime) keeps SELECT and
+-- INSERT — auditService and the activity logger only ever append — but
+-- retention pruning is a dedicated worker lane (deploy/runflare/
+-- worker-grants.sql grants karixo_worker the bounded DELETE on the activity
+-- tables and the definer cleanup functions for sessions/OTP). Removing
+-- UPDATE/DELETE/TRUNCATE from karixo_runtime mirrors the 0062 treatment of
+-- ledger_entries/financial_audit_logs and the 0100 treatment of
+-- reconciliation_records: a compromised or buggy runtime can no longer
+-- rewrite or erase audit evidence at the database boundary, only append.
+REVOKE UPDATE, DELETE, TRUNCATE ON TABLE public.audit_logs, public.admin_activity_logs, public.user_activity_logs FROM karixo_runtime;
